@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReAct Agent Playground</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <h1>ReAct Agent Playground</h1>
+            <p>LangGraph, dummy MCP tools, memory, retrieval hooks, and trace controls.</p>
+          </div>
+          <button id="clear" type="button">Clear</button>
+        </header>
+
+        <section id="messages" class="messages" aria-live="polite"></section>
+
+        <form id="chat-form" class="composer">
+          <textarea id="message" rows="3" placeholder="Ask something, e.g. calculate 12 * (4 + 2)"></textarea>
+          <button type="submit">Run</button>
+        </form>
+      </section>
+
+      <aside class="inspect">
+        <h2>Trace Controls</h2>
+        <label><input id="trace-model" type="checkbox" checked /> Model</label>
+        <label><input id="trace-tools" type="checkbox" checked /> Tools</label>
+        <label><input id="trace-context" type="checkbox" checked /> Context</label>
+        <h2>Trace</h2>
+        <div id="trace" class="trace"></div>
+      </aside>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
