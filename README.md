@@ -37,6 +37,46 @@ Open http://127.0.0.1:8000.
 - Trace recorder with switchable model/tool/context events.
 - Context manager that trims message history by count.
 
+## Basic ReAct Loop
+
+This playground uses a small custom ReAct policy on top of LangGraph primitives. The model does not execute tools directly. It returns structured JSON describing either a tool action or a final answer, and the graph decides what to do next.
+
+```text
+context -> model -> tool -> model -> tool -> ... -> finalize
+```
+
+The loop works like this:
+
+- `context` builds the prompt context from recent memory and retriever results.
+- `model` lists MCP tools, injects tool descriptions into the prompt, calls the LLM, and parses its JSON response.
+- If the model returns an `action`, the graph routes to `tool`.
+- `tool` calls the selected MCP tool, appends the observation to the scratchpad, and increments the step count.
+- The graph routes back to `model` until the model returns `final` or the max step count is reached.
+- `finalize` returns the final answer, or falls back to the latest tool result when needed.
+
+The model response shape is:
+
+```json
+{
+  "thought": "brief reasoning",
+  "action": {
+    "tool": "tool_name",
+    "args": {}
+  },
+  "final": null
+}
+```
+
+or:
+
+```json
+{
+  "thought": "brief reasoning",
+  "action": null,
+  "final": "answer to the user"
+}
+```
+
 ## Useful Commands
 
 ```bash
